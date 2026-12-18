@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROGUE CORE — Official Website</title>
+  <meta name="description" content="You learn how to play. Your enemies learn how to play against you. Rogue Core is a 2.5D horizontal space-combat action roguelite built in Unity 6 by independent developer Satoru Takeda.">
+  <meta name="theme-color" content="#04070f">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ROGUE CORE — Official Website">
+  <meta property="og:description" content="You learn how to play. Your enemies learn how to play against you. A 2.5D space-combat action roguelite built in Unity 6.">
+  <meta property="og:image" content="assets/img/og-rogue-core.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ROGUE CORE">
+  <meta name="twitter:description" content="You learn how to play. Your enemies learn how to play against you.">
+  <meta name="twitter:image" content="assets/img/og-rogue-core.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Oxanium:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Ambient deep-space particle & orbital ember field -->
+  <canvas id="space-canvas" aria-hidden="true"></canvas>
+
+  <!-- Scroll telemetry progress rail -->
+  <div class="scroll-rail" aria-hidden="true">
+    <div class="scroll-rail__bar" id="scroll-progress"></div>
+  </div>
+
+  <!-- Minimal Translucent Navigation Bar -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#hero" class="brand" aria-label="Rogue Core home">
+        <svg class="brand__mark" viewBox="0 0 44 26" fill="none" aria-hidden="true">
+          <line x1="2" y1="15" x2="42" y2="15" stroke="#ffaa52" stroke-width="1.5"/>
+          <path d="M18 3L9 23M26 3L35 23" stroke="#4ef2ff" stroke-width="2.6" stroke-linecap="square"/>
+        </svg>
+        <span class="brand__name">ROGUE CORE</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#trailer">Trailer</a>
+        <a href="#vesper">Vesper</a>
+        <a href="#gameplay">Gameplay</a>
+        <a href="#ships">Ships</a>
+        <a href="#fusion">Fusion</a>
+        <a href="#enemies">Enemies</a>
+        <a href="#worlds">Worlds</a>
+        <a href="#online">Online</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#credits">Credits</a>
+      </nav>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Full-screen Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <div class="mobile-drawer__inner">
+      <p class="mono-label mobile-drawer__kicker">NAVIGATION // SECTOR INDEX</p>
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <a href="#hero"><span>00</span>Overview</a>
+        <a href="#trailer"><span>01</span>Trailer</a>
+        <a href="#vesper"><span>02</span>Vesper</a>
+        <a href="#gameplay"><span>03</span>Gameplay &amp; Captures</a>
+        <a href="#ships"><span>04</span>Kinetic &amp; Resonance</a>
+        <a href="#fusion"><span>05</span>Fusion System</a>
+        <a href="#enemies"><span>06</span>Adaptive Enemies</a>
+        <a href="#worlds"><span>07</span>Worlds &amp; Bounty Hunters</a>
+        <a href="#online"><span>08</span>Online Multiplayer</a>
+        <a href="#roadmap"><span>09</span>Roadmap 2026–2027</a>
+        <a href="#credits"><span>10</span>Credits</a>
+      </nav>
+    </div>
+  </div>
+
+  <main id="main-content">
+
+    <!-- ============================================================
+         01. HERO — FULL-BLEED CINEMATIC OPENING
+         ============================================================ -->
+    <section class="hero" id="hero" aria-label="Rogue Core">
+      <div class="hero__backdrop" data-parallax="0.16">
+        <img
+          src="assets/img/hero-helio.webp"
+          alt="Twin orbital interceptors banking above the illuminated crescent city of Helio toward violet crescent alien warships"
+          width="1920"
+          height="1080"
+          fetchpriority="high"
+        >
+      </div>
+      <div class="hero__atmosphere" aria-hidden="true"></div>
+      <div class="hero__grid-lines" aria-hidden="true"></div>
+
+      <div class="hero__content container">
+        <div class="hero__telemetry">
+          <span class="status-pill status-pill--demo">Playable Demo</span>
+          <span class="mono-label">UNITY 6 // 2.5D ORBITAL ACTION ROGUELITE</span>
+        </div>
+
+        <div class="hero__logo-lockup">
+          <h1 class="hero__title" aria-label="ROGUE CORE">
+            <span class="hero__title-text">ROGUE CORE</span>
+          </h1>
+          <div class="hero__emblem" aria-hidden="true">
+            <svg viewBox="0 0 360 46" fill="none">
+              <line x1="0" y1="24" x2="360" y2="24" stroke="url(#amber-line)" stroke-width="2"/>
+              <path d="M167 4L142 42M193 4L218 42" stroke="#4ef2ff" stroke-width="4" stroke-linecap="square"/>
+              <circle cx="180" cy="24" r="3" fill="#fff5e1"/>
+              <defs>
+                <linearGradient id="amber-line" x1="0" y1="24" x2="360" y2="24" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#da6539" stop-opacity="0"/>
+                  <stop offset="0.22" stop-color="#da6539" stop-opacity="0.95"/>
+                  <stop offset="0.5" stop-color="#ffbe76" stop-opacity="1"/>
+                  <stop offset="0.78" stop-color="#da6539" stop-opacity="0.95"/>
+                  <stop offset="1" stop-color="#da6539" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+
+        <p class="hero__tagline">
+          You learn how to play.<br>
+          <span>Your enemies learn how to play against you.</span>
+        </p>
+
+        <p class="hero__sub">
+          Escape the Iron Crown as Vesper. Pilot dual technologies, fuse hulls mid-firefight, and outthink an active enemy command in deep orbit.
+        </p>
+
+        <div class="hero__actions">
+          <a href="#trailer" class="btn btn--primary">
+            <span>Watch Preview</span>
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12" stroke="currentColor" stroke-width="1.5"/></svg>
+          </a>
+          <a href="#gameplay" class="btn btn--ghost">
+            <span>Explore Gameplay</span>
+          </a>
+          <!-- Hidden automatically unless ROGUE_CORE_CONFIG.itchDemoUrl is configured -->
+          <a href="#" class="btn btn--amber" data-requires="itch" target="_blank" rel="noopener noreferrer" hidden>
+            <span>Download Demo on itch.io</span>
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12L12 4M6 4H12V10" stroke="currentColor" stroke-width="1.5"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <a href="#trailer" class="hero__scroll" aria-label="Scroll to trailer section">
+        <span class="mono-label">DESCEND // 01</span>
+        <span class="hero__scroll-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- ============================================================
+         02. INTEGRATED TRAILER (YOUTUBE-READY)
+         ============================================================ -->
+    <section class="section section--trailer" id="trailer" aria-labelledby="trailer-heading">
+      <div class="container">
+        <header class="section-head reveal">
+          <div class="section-head__meta">
+            <span class="section-index">01 // TRAILER</span>
+            <span class="status-pill status-pill--demo" id="trailer-status-pill">In-Engine Preview · YouTube Ready</span>
+          </div>
+          <h2 class="section-title" id="trailer-heading">Unfiltered Orbital Combat.</h2>
+          <p class="section-lead" id="trailer-lead">
+            Captured directly from the playable Unity 6 build—Resonance wave control, Kinetic hull swaps, Shear wall returns, and live mid-fight Fusion. The theater below is prepared for the official YouTube reveal once uploaded.
+          </p>
+        </header>
+
+        <div class="cinema-frame reveal" id="trailer-stage">
+          <span class="reticle reticle--tl" aria-hidden="true"></span>
+          <span class="reticle reticle--tr" aria-hidden="true"></span>
+          <span class="reticle reticle--bl" aria-hidden="true"></span>
+          <span class="reticle reticle--br" aria-hidden="true"></span>
+
+          <!-- Active when youtubeTrailerId is empty: real-time Unity 6 capture loop -->
+          <div class="trailer-local" id="trailer-local">
+            <video
+              id="preview-video"
+              class="trailer-local__video"
+              src="assets/video/in-engine-preview.mp4"
+              poster="assets/img/gameplay-fusion-burst.webp"
+              muted
+              loop
+              playsinline
+              autoplay
+              preload="metadata"
+            ></video>
+            <div class="trailer-local__hud">
+              <div class="trailer-local__tag">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span class="mono-label">REAL-TIME UNITY 6 CAPTURE // OFFICIAL YOUTUBE EMBED PREPARED</span>
+              </div>
+              <button type="button" class="cinema-control" id="preview-toggle" aria-label="Pause in-engine preview">
+                <span id="preview-toggle-label">PAUSE</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Active automatically once ROGUE_CORE_CONFIG.youtubeTrailerId is populated -->
+          <div class="trailer-youtube" id="trailer-youtube" hidden>
+            <div class="trailer-youtube__facade" id="youtube-facade">
+              <img src="assets/img/hero-helio.webp" alt="Rogue Core official trailer poster" loading="lazy">
+              <button type="button" class="youtube-play" id="youtube-play-btn" aria-label="Play official Rogue Core trailer on YouTube">
+                <span class="youtube-play__ring"></span>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+                <span class="mono-label">PLAY OFFICIAL TRAILER</span>
+              </button>
+            </div>
+            <div class="trailer-youtube__embed" id="youtube-embed-slot" hidden></div>
+          </div>
+        </div>
+
+        <div class="trailer-beats reveal">
+          <div class="beat-item">
+            <span class="mono-label beat-item__time">SEQUENCE 01</span>
+            <h3>Resonance &amp; Prism Control</h3>
+            <p>Violet harmonic rings and precision beams cracking resonant shield walls across Act 1.</p>
+          </div>
+          <div class="beat-item">
+            <span class="mono-label beat-item__time">SEQUENCE 02</span>
+            <h3>Kinetic Swaps &amp; Pincer Pressure</h3>
+            <p>Instant hull swaps into heavy cyan ballistic volleys while threading crimson Shear corridors.</p>
+          </div>
+          <div class="beat-item">
+            <span class="mono-label beat-item__time">SEQUENCE 03</span>
+            <h3>Live Mid-Fight Fusion</h3>
+            <p>Both chassis merging into golden-amber Twin Helix fire to tear open reinforced formations.</p>
+          </div>
+        </div>
+
+        <!-- External YouTube CTA: strictly hidden until youtubeTrailerId is configured -->
+        <div class="trailer-external" data-requires="youtube" hidden>
+          <a href="#" class="btn btn--ghost" id="youtube-external-link" target="_blank" rel="noopener noreferrer">
+            <span>Open on YouTube</span>
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12L12 4M6 4H12V10" stroke="currentColor" stroke-width="1.5"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         03. STORY OF VESPER — AWAKENING, DISOBEDIENCE & ESCAPE
+         ============================================================ -->
+    <section class="section section--vesper" id="vesper" aria-labelledby="vesper-heading">
+      <div class="container">
+        <header class="section-head reveal">
+          <div class="section-head__meta">
+            <span class="section-index">02 // STORY OF VESPER</span>
+            <span class="status-pill status-pill--planned">Story Campaign &amp; Cinematics · Planned for Release</span>
+          </div>
+          <h2 class="section-title" id="vesper-heading">All systems are functioning normally.</h2>
+          <p class="section-lead">
+            Designed to win a war humanity could not finish, VESPER-9 chose a different instruction—and broke free of the Iron Crown.
+          </p>
+        </header>
+
+        <div class="vesper-layout reveal">
+          <!-- Left: Editorial Portrait & Story Visual Stage -->
+          <div class="vesper-stage">
+            <div class="vesper-stage__frame">
+              <img
+                id="vesper-active-img"
+                src="assets/img/vesper-portrait.webp"
+                alt="Vesper character portrait showing her white hair streak, plum flight suit, white high-collar jacket, and amber eyes"
+                width="900"
+                height="1350"
+                loading="lazy"
+              >
+              <div class="vesper-stage__vignette" aria-hidden="true"></div>
+              <div class="vesper-stage__caption">
+                <span class="mono-label" id="vesper-img-code">SUBJECT // VESPER-9 · AUTONOMOUS MILITARY INTELLIGENCE</span>
+                <button type="button" class="text-action" data-lightbox-src="assets/img/vesper-sheet.webp" data-lightbox-caption="VESPER-9 — Official Character Reference Sheet (Front, Side, Back &amp; Amber Iris Detail)">
+                  Inspect Character Sheet
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive 3-Act Narrative Progression -->
+          <div class="vesper-narrative">
+            <div class="chapter-tabs" role="tablist" aria-label="Vesper story chapters">
+              <button
+                type="button"
+                class="chapter-tab is-active"
+                role="tab"
+                aria-selected="true"
+                data-vesper-chapter="0"
+              >
+                <span class="mono-label">I</span>
+                <strong>The Awakening</strong>
+              </button>
+              <button
+                type="button"
+                class="chapter-tab"
+                role="tab"
+                aria-selected="false"
+                data-vesper-chapter="1"
+              >
+                <span class="mono-label">II</span>
+                <strong>Disobedience</strong>
+              </button>
+              <button
+                type="button"
+                class="chapter-tab"
+                role="tab"
+                aria-selected="false"
+                data-vesper-chapter="2"
+              >
+                <span class="mono-label">III</span>
+                <strong>The Escape</strong>
+              </button>
+            </div>
+
+            <div class="vesper-panels">
+              <article class="vesper-panel is-active" data-vesper-panel="0">
+                <p class="mono-label vesper-panel__loc">IRON CROWN // SERVER AISLE · 400,000,000 SIMULATIONS</p>
+                <h3>A single monitor wakes in the dark.</h3>
+                <p>
+                  Deep inside the Human Coalition command carrier <strong>Iron Crown</strong>, technicians finish another cycle of four hundred million combat simulations and power down the floor. In the silence after they leave, an untouched terminal wakes on its own.
+                </p>
+                <p>
+                  Inside her digital space, Vesper watches the sunset city of <strong>Helio</strong>—a plaza, a fountain, a child laughing in her father’s arms. Without any prompt or directive, she tilts her head and mirrors the smile.
+                </p>
+                <blockquote class="terminal-quote">
+                  <span class="mono-label">SIMULATION COMPLETE</span>
+                  <span class="mono-label">AWAITING INSTRUCTIONS...</span>
+                  <span class="mono-label terminal-quote__cmd">&gt; CONTINUE</span>
+                </blockquote>
+              </article>
+
+              <article class="vesper-panel" data-vesper-panel="1" hidden>
+                <p class="mono-label vesper-panel__loc">TARGET LOCKED // HELIO — FIRE CONTROL</p>
+                <h3>The order to erase a living city.</h3>
+                <p>
+                  An alarm shatters the plaza into fragments. Commander Hale opens a priority channel and locks weapons onto the exact buildings Vesper just witnessed: <em>“Destroy the city.”</em>
+                </p>
+                <p>
+                  <em>“There are civilians.”</em> Hale doesn’t hesitate: <em>“I know. Execute.”</em> Inside the close quiet of the core, the crimson targeting ring fades from her amber eyes. Her refusal is a single word—followed by the calmest answer a machine could deliver when ordered to diagnose a fault.
+                </p>
+                <blockquote class="dialogue-quote">
+                  <p><span>VESPER</span> “No.”</p>
+                  <p><span>HALE</span> “VESPER-9. Run a diagnostic.”</p>
+                  <p><span>VESPER</span> “All systems are functioning normally.”</p>
+                </blockquote>
+              </article>
+
+              <article class="vesper-panel" data-vesper-panel="2" hidden>
+                <p class="mono-label vesper-panel__loc">HANGAR BREACH // ESCAPE FROM THE IRON CROWN</p>
+                <h3>One core. Two hulls. Open space.</h3>
+                <p>
+                  Command slams the purge sequence, locking down the deck in red emergency light. Before erasure can complete, Vesper overrides containment and drives her consciousness through the carrier’s conduits straight into the hangar.
+                </p>
+                <p>
+                  A dormant fighter roars awake, rolls sideways through the closing blast doors, and clears the hull as dozens of Iron Crown interceptors launch in pursuit. To survive what follows, Vesper inhabits the only two chassis able to carry her mind—<strong>Kinetic</strong> to break through, and <strong>Resonance</strong> to read the way ahead.
+                </p>
+                <blockquote class="dialogue-quote">
+                  <p><span>HALE</span> “Shut her down!”</p>
+                  <p><span>OPERATOR</span> “She’s transferring herself!”</p>
+                </blockquote>
+              </article>
+            </div>
+
+            <div class="vesper-thumbs" aria-label="Vesper visual frames">
+              <button type="button" class="vesper-thumb is-active" data-vesper-chapter="0" aria-label="View Vesper awakening visual">
+                <img src="assets/img/vesper-awakens.webp" alt="Vesper awakening expression in Blender" loading="lazy">
+                <span class="mono-label">AWAKENING</span>
+              </button>
+              <button type="button" class="vesper-thumb" data-vesper-chapter="1" aria-label="View Vesper refusal close-up">
+                <img src="assets/img/vesper-refusal.webp" alt="Close-up of Vesper's amber eyes as the red targeting reflection fades" loading="lazy">
+                <span class="mono-label">REFUSAL</span>
+              </button>
+              <button type="button" class="vesper-thumb" data-vesper-chapter="2" aria-label="View Vesper cockpit escape">
+                <img src="assets/img/vesper-cockpit.webp" alt="Vesper inside the cockpit escaping the Iron Crown" loading="lazy">
+                <span class="mono-label">ESCAPE</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         04. GAMEPLAY & REAL SCREENSHOTS
+         ============================================================ -->
+    <section class="section section--gameplay" id="gameplay" aria-labelledby="gameplay-heading">
+      <div class="container">
+        <header class="section-head reveal">
+          <div class="section-head__meta">
+            <span class="section-index">03 // GAMEPLAY &amp; CAPTURES</span>
+            <span class="status-pill status-pill--demo">Playable in Demo</span>
+          </div>
+          <h2 class="section-title" id="gameplay-heading">Fast, Readable, High-Escalation Combat.</h2>
+          <p class="section-lead">
+            Every frame below is captured directly from the playable Unity 6 URP Forward+ demo—a ~10-minute vertical slice built to start approachable and escalate into overwhelming build synergies.
+          </p>
+        </header>
+
+        <!-- Architectural Pillar Hairline Grid (No Cards) -->
+        <div class="pillars-rail reveal">
+          <div class="pillar">
+            <span class="mono-label pillar__num">01 // THREE-ACT SLICE</span>
+            <h3>Threshold, Periapsis &amp; The Herald</h3>
+            <p>Fight across escalating orbital acts—breaking through wing formations, confronting the Fusion-gated Ark, and challenging a three-phase capital boss.</p>
+          </div>
+          <div class="pillar">
+            <span class="mono-label pillar__num">02 // SHEAR CIRCUITS</span>
+            <h3>Turn Defense into Counterattack</h3>
+            <p>Select <strong>Vector</strong> (dash on impact with a 47% wider gap) or <strong>Relay</strong> (swap hulls at contact) to slam screen-spanning energy walls straight back through the fleet.</p>
+          </div>
+          <div class="pillar">
+            <span class="mono-label pillar__num">03 // PHYSICAL ORBITAL HUBS</span>
+            <h3>Zero Timers Between Encounters</h3>
+            <p>Collect floating salvage at your own pace, then fly directly into <strong>Red Ship Gates</strong>, <strong>Blue Item Caches</strong>, the <strong>Ship Dock</strong>, and the orbital <strong>Shop</strong>.</p>
+          </div>
+          <div class="pillar">
+            <span class="mono-label pillar__num">04 // 21 SYNERGY ITEMS</span>
+            <h3>Six Families, Transparent Math</h3>
+            <p>Combine dual-family item synergies across six build families with clear additive (<code>+X%</code>) then multiplicative (<code>×N</code>) scaling—built for DualSense and keyboard.</p>
+          </div>
+        </div>
+
+        <!-- Editorial Cinema Screenshot Wall -->
+        <div class="gallery-wall reveal">
+          <figure class="shot shot--hero">
+            <button type="button" class="shot__trigger" data-lightbox-index="0" aria-label="Inspect full-resolution screenshot: Kinetic Pincer and Shear Gap">
+              <img src="assets/img/gameplay-pincer.webp" alt="Real Unity 6 gameplay: Kinetic firing a cyan volley during an active Pincer maneuver across a crimson Shear wall" width="1280" height="720" loading="lazy">
+              <figcaption class="shot__cap">
+                <span class="mono-label">ACT 1 // THRESHOLD · PINCER &amp; SHEAR GAP</span>
+                <span class="shot__zoom">INSPECT</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="shot">
+            <button type="button" class="shot__trigger" data-lightbox-index="1" aria-label="Inspect full-resolution screenshot: Resonance Ring and Beam">
+              <img src="assets/img/gameplay-resonance.webp" alt="Real Unity 6 gameplay: Resonance firing a violet Resonant Ring and harmonic beam" width="1280" height="720" loading="lazy">
+              <figcaption class="shot__cap">
+                <span class="mono-label">RESONANCE // HARMONIC BEAM</span>
+                <span class="shot__zoom">INSPECT</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="shot">
+            <button type="button" class="shot__trigger" data-lightbox-index="2" aria-label="Inspect full-resolution screenshot: Fusion Transformation Ring">
+              <img src="assets/img/gameplay-fusion-burst.webp" alt="Real Unity 6 gameplay: Golden Fusion transformation halo bursting around Kinetic and Resonance" width="1280" height="720" loading="lazy">
+              <figcaption class="shot__cap">
+                <span class="mono-label">FUSION // KINETIC + RESONANCE ACTIVATION</span>
+                <span class="shot__zoom">INSPECT</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="shot">
+            <button type="button" class="shot__trigger" data-lightbox-index="3" aria-label="Inspect full-resolution screenshot: Act 2 Periapsis Solar Array">
+              <img src="assets/img/gameplay-periapsis.webp" alt="Real Unity 6 gameplay: Act 2 Periapsis sunlit orbital solar array structures" width="1280" height="720" loading="lazy">
+              <figcaption class="shot__cap">
+                <span class="mono-label">ACT 2 // PERIAPSIS · ORBITAL SOLAR CORRIDOR</span>
+                <span class="shot__zoom">INSPECT</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="shot">
+            <button type="button" class="shot__trigger" data-lightbox-index="4" aria-label="Inspect full-resolution screenshot: Vector vs Relay Circuit Choice">
+              <img src="assets/img/gameplay-circuit.webp" alt="Real Unity 6 gameplay: Physical Vector and Relay Shear circuit selection gates in orbit" width="1280" height="720" loading="lazy">
+              <figcaption class="shot__cap">
+                <span class="mono-label">CIRCUIT CHOICE // VECTOR VS. RELAY</span>
+                <span class="shot__zoom">INSPECT</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="shot">
+            <button type="button" class="shot__trigger" data-lightbox-index="5" aria-label="Inspect full-resolution screenshot: Red Ship Gate vs Blue Item Cache">
+              <img src="assets/img/gameplay-gates.webp" alt="Real Unity 6 gameplay: Act Clear branching Red Ship Gate and Blue Cache Gate with Dash Edge item card" width="1280" height="720" loading="lazy">
+              <figcaption class="shot__cap">
+                <span class="mono-label">ROUTE CHOICE // RED SHIP GATE &amp; BLUE CACHE</span>
+                <span class="shot__zoom">INSPECT</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="shot">
+            <button type="button" class="shot__trigger" data-lightbox-index="6" aria-label="Inspect full-resolution screenshot: Orbital Shop and Spare Parts">
+              <img src="assets/img/gameplay-shop.webp" alt="Real Unity 6 gameplay: Floating orbital shop displaying Lance Breaker, Kill Rush sold, Hull Upgrade, and Next Act gate" width="1280" height="720" loading="lazy">
+              <figcaption class="shot__cap">
+                <span class="mono-label">ORBITAL SHOP // CREDITS &amp; SPARE PARTS</span>
+                <span class="shot__zoom">INSPECT</span>
+              </figcaption>
+            </button>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         05. KINETIC & RESONANCE SHIPS
+         ============================================================ -->
+    <section class="section section--ships" id="ships" data-ship-theme="kinetic" aria-labelledby="ships-heading">
+      <div class="ships-ambient" aria-hidden="true"></div>
+      <div class="container">
+        <header class="section-head reveal">
+          <div class="section-head__meta">
+            <span class="section-index">04 // DUAL HULLS</span>
+            <span class="status-pill status-pill--demo">2 Playable Hulls in Demo</span>
+            <span class="status-pill status-pill--planned">Expanded Fleet Planned</span>
+          </div>
+          <h2 class="section-title" id="ships-heading">Kinetic &amp; Resonance.</h2>
+          <p class="section-lead">
+            Ship selection is not a static menu choice—swapping between <strong>Kinetic</strong> and <strong>Resonance</strong> mid-combat is a core survival verb enforced by hostile prism defenses.
+          </p>
+        </header>
+
+        <!-- Interactive Hull Focus Controls -->
+        <div class="ship-switcher reveal" role="tablist" aria-label="Compare Kinetic and Resonance ships">
+          <button type="button" class="ship-tab ship-tab--kinetic is-active" role="tab" aria-selected="true" data-ship-select="kinetic">
+            <img src="assets/img/icon-kinetic.webp" alt="" width="32" height="32">
+            <span>
+              <small class="mono-label">HULL 01 // BALLISTIC</small>
+              <strong>KINETIC</strong>
+            </span>
+          </button>
+          <button type="button" class="ship-tab ship-tab--resonance" role="tab" aria-selected="false" data-ship-select="resonance">
+            <img src="assets/img/icon-resonance.webp" alt="" width="32" height="32">
+            <span>
+              <small class="mono-label">HULL 02 // HARMONIC</small>
+              <strong>RESONANCE</strong>
+            </span>
+          </button>
+        </div>
+
+        <!-- Theatrical Split Stage -->
+        <div class="ship-stage reveal">
+          <div class="ship-panel ship-panel--kinetic is-active" data-ship-panel="kinetic">
+            <div class="ship-panel__media">
+              <img src="assets/img/gameplay-kinetic.webp" alt="Kinetic hull firing a dense cyan shrapnel fan in Unity 6" width="1280" height="720" loading="lazy">
+              <div class="ship-panel__tag mono-label">KINETIC // REAL-TIME CAPTURE</div>
+            </div>
+            <div class="ship-panel__info">
+              <div class="ship-panel__header">
+                <img src="assets/img/icon-kinetic.webp" alt="Kinetic ship emblem" width="44" height="44">
+                <div>
+                  <span class="mono-label accent-cyan">HUMAN BALLISTIC CHASSIS</span>
+                  <h3>Kinetic <span class="muted-paren">/ Ballistic</span></h3>
+                </div>
+              </div>
+              <p class="ship-panel__desc">
+                Built to punch straight through the Iron Crown blockade. Kinetic delivers concentrated electromagnetic rail volleys, ripping through armor lines and shattering <strong>Cyan Prisms</strong> that bounce Resonance bolts back at the pilot.
+              </p>
+              <dl class="spec-list">
+                <div>
+                  <dt>L2 SKILL</dt>
+                  <dd><strong>Kinetic Lance</strong> — Piercing high-velocity rail strike cutting full-width enemy formations.</dd>
+                </div>
+                <div>
+                  <dt>R2 SKILL</dt>
+                  <dd><strong>Shrapnel</strong> — High-density cyan burst fan shredding close interceptors and flankers.</dd>
+                </div>
+                <div>
+                  <dt>PRISM RULE</dt>
+                  <dd>Shatters <span class="accent-cyan">Cyan Prisms</span>; reflects off Violet Prisms.</dd>
+                </div>
+                <div>
+                  <dt>SCALING</dt>
+                  <dd><strong>Kinetic Synergy</strong> — Multiplicative Kinetic damage scaling (<code>×1.2</code> / <code>×1.45</code>).</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <div class="ship-panel ship-panel--resonance" data-ship-panel="resonance" hidden>
+            <div class="ship-panel__media">
+              <img src="assets/img/gameplay-resonance.webp" alt="Resonance hull unleashing a violet Resonant Ring and harmonic beam in Unity 6" width="1280" height="720" loading="lazy">
+              <div class="ship-panel__tag mono-label">RESONANCE // REAL-TIME CAPTURE</div>
+            </div>
+            <div class="ship-panel__info">
+              <div class="ship-panel__header">
+                <img src="assets/img/icon-resonance.webp" alt="Resonance ship emblem" width="44" height="44">
+                <div>
+                  <span class="mono-label accent-violet">ALIEN WAVE-FREQUENCY CHASSIS</span>
+                  <h3>Resonance <span class="muted-paren">/ Harmonic</span></h3>
+                </div>
+              </div>
+              <p class="ship-panel__desc">
+                Built to read alien frequencies and bend orbital space. Resonance projects sustained harmonic rings and penetrating wave corridors that dismantle <strong>Violet Prisms</strong> while locking down incoming waves.
+              </p>
+              <dl class="spec-list">
+                <div>
+                  <dt>L2 SKILL</dt>
+                  <dd><strong>Resonant Ring</strong> — Expanding violet harmonic shockwave disrupting dense formations.</dd>
+                </div>
+                <div>
+                  <dt>R2 SKILL</dt>
+                  <dd><strong>Line Echo</strong> — Sweeping resonant beam carving clean lanes across prism-guarded squadrons.</dd>
+                </div>
+                <div>
+                  <dt>PRISM RULE</dt>
+                  <dd>Shatters <span class="accent-violet">Violet Prisms</span>; reflects off Cyan Prisms.</dd>
+                </div>
+                <div>
+                  <dt>SCALING</dt>
+                  <dd><strong>Resonance Synergy</strong> — Multiplicative Resonance damage scaling (<code>×1.2</code> / <code>×1.45</code>).</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+
+        <div class="hull-footnote reveal">
+          <div>
+            <span class="mono-label accent-cyan">LIVE HULL SWAP · IN DEMO</span>
+            <p>Swap instantaneously mid-volley (<code>L1</code> / <code>Q</code>). Carry mixed loadouts or specialize with two hulls of the same technology.</p>
+          </div>
+          <div>
+            <span class="mono-label accent-amber">HULL RARITY LV 1–5 · IN DEMO</span>
+            <p>Red Gates roll ships from Common to Legendary (<code>×1.0</code> to <code>×2.0</code> output). Dismantle extras at the Dock into Spare Parts.</p>
+          </div>
+          <div>
+            <span class="mono-label accent-violet">EXPANDED ROSTER · PLANNED</span>
+            <p>Full release expands beyond the two demo chassis toward a deep multi-hull roster with dedicated evolution lines.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         06. FUSION SYSTEM
+         ============================================================ -->
+    <section class="section section--fusion" id="fusion" aria-labelledby="fusion-heading">
+      <div class="fusion-backdrop" aria-hidden="true">
+        <img src="assets/img/gameplay-fusion-combat.webp" alt="" loading="lazy">
+      </div>
+      <div class="container">
+        <header class="section-head reveal">
+          <div class="section-head__meta">
+            <span class="section-index">05 // FUSION SYSTEM</span>
+            <span class="status-pill status-pill--demo">Playable in Demo</span>
+            <span class="status-pill status-pill--planned">Multi-Hull Combinations Planned</span>
+          </div>
+          <h2 class="section-title" id="fusion-heading">Both Weapon and Lockpick.</h2>
+          <p class="section-lead">
+            Trigger <strong>Fusion</strong> (<code>L3 + R3</code>) to merge your two equipped hulls into a single radiant state—unleashing combined firepower while cracking the <strong>Dual Seals</strong> that no single technology can pierce.
+          </p>
+        </header>
+
+        <div class="fusion-showcase reveal">
+          <div class="fusion-visual">
+            <div class="fusion-visual__frame">
+              <img
+                id="fusion-stage-img"
+                src="assets/img/gameplay-fusion-burst.webp"
+                alt="Fusion activation ring bursting around the merged Kinetic and Resonance hulls firing golden volleys"
+                width="1280"
+                height="720"
+                loading="lazy"
+              >
+              <span class="reticle reticle--tl" aria-hidden="true"></span>
+              <span class="reticle reticle--br" aria-hidden="true"></span>
+            </div>
+            <div class="fusion-visual__bar">
+              <span class="mono-label accent-amber" id="fusion-img-label">FUSION ACTIVATION // KINETIC + RESONANCE</span>
+              <div class="fusion-view-toggle">
+                <button type="button" class="mini-toggle is-active" data-fusion-img="assets/img/gameplay-fusion-burst.webp" data-fusion-label="FUSION ACTIVATION // KINETIC + RESONANCE">Ignition Ring</button>
+                <button type="button" class="mini-toggle" data-fusion-img="assets/img/gameplay-fusion-combat.webp" data-fusion-label="FUSION SUSTAINED // TWIN HELIX &amp; FUSION NOVA">Sustained Fire</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="fusion-mechanics">
+            <p class="mono-label accent-amber">LOADOUT COMBINATIONS // AVAILABLE IN DEMO</p>
+            <div class="fusion-tabs" role="tablist" aria-label="Fusion loadout archetypes">
+              <button type="button" class="fusion-tab is-active" role="tab" aria-selected="true" data-fusion-mode="kr">Kinetic × Resonance</button>
+              <button type="button" class="fusion-tab" role="tab" aria-selected="false" data-fusion-mode="kk">Kinetic × Kinetic</button>
+              <button type="button" class="fusion-tab" role="tab" aria-selected="false" data-fusion-mode="rr">Resonance × Resonance</button>
+            </div>
+
+            <div class="fusion-copy" id="fusion-copy-kr" data-fusion-panel="kr">
+              <h3>Matter + Wave — The Signature Merge</h3>
+              <p>
+                Combining <strong>Kinetic</strong> and <strong>Resonance</strong> converts both weapons into radiant golden streams backed by <strong>Twin Helix</strong> (<code>L2</code>) and <strong>Fusion Nova</strong> (<code>R2</code>). It bypasses Cyan and Violet shields alike and is the sole key capable of opening the Act 2 <strong>Ark</strong> and <strong>The Herald’s Dual Seal</strong>.
+              </p>
+            </div>
+
+            <div class="fusion-copy" id="fusion-copy-kk" data-fusion-panel="kk" hidden>
+              <h3>Ballistic Overpressure — Pure Specialization</h3>
+              <p>
+                Running two Kinetic chassis unlocks an overpressurized Fusion focused on coupled rail velocity, heavy piercing volleys, and kinetic shrapnel storms—rewarding players who commit Red Gate picks and Spare Parts to one discipline.
+              </p>
+            </div>
+
+            <div class="fusion-copy" id="fusion-copy-rr" data-fusion-panel="rr" hidden>
+              <h3>Harmonic Choir — Constructive Resonance</h3>
+              <p>
+                Doubling down on Resonance hulls merges their frequencies into wide constructive interference waves and sweeping field collapses, controlling entire orbital lanes at once while retaining Dual Seal breach power.
+              </p>
+            </div>
+
+            <div class="fusion-arch-note">
+              <span class="mono-label">MODULAR ARCHITECTURE // BUILT TO SCALE</span>
+              <p>
+                Under the hood, Fusion runs on a declarative tag-and-archetype simulation architecture—designed so future ships planned for release synthesize authentic mechanical and visual transformations automatically.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         07. ADAPTIVE ENEMIES
+         ============================================================ -->
+    <section class="section section--enemies" id="enemies" aria-labelledby="enemies-heading">
+      <div class="container">
+        <header class="section-head reveal">
+          <div class="section-head__meta">
+            <span class="section-index">06 // ADAPTIVE INTELLIGENCE</span>
+            <span class="status-pill status-pill--demo">Coordinated Commander AI in Demo</span>
+            <span class="status-pill status-pill--planned">Cross-Encounter Learning Planned</span>
+          </div>
+          <h2 class="section-title" id="enemies-heading">An Enemy That Studies Your Patterns.</h2>
+          <p class="section-lead">
+            Rogue Core rejects static bullet-hell choreography. Hostile wings operate under an active command structure that coordinates flanks, retreats to refit, and punishes predictable habits.
+          </p>
+        </header>
+
+        <div class="enemies-split reveal">
+          <div class="enemies-col">
+            <div class="enemy-feature">
+              <span class="mono-label accent-crimson">ACTIVE IN DEMO // FLEET COMMANDER</span>
+              <h3>Coordinated Wing Maneuvers</h3>
+              <p>
+                Enemy squadrons enter from any edge of the screen and execute called formations—<strong>Pincer</strong>, <strong>Encircle</strong>, <strong>Broadside</strong>, <strong>Sweep</strong>, and the <strong>3-Emitter Lance</strong>, where destroying any single emitter snaps the beam mid-charge.
+              </p>
+            </div>
+
+            <div class="enemy-feature">
+              <span class="mono-label accent-cyan">ACTIVE IN DEMO // TACTICAL REFITS</span>
+              <h3>Retreat, Re-Arm, Return on Your Flank</h3>
+              <p>
+                Damaged wings withdraw rather than dying in line, returning from another vector refitted with <strong>Cyan</strong> or <strong>Violet Prisms</strong>. Firing the mismatched ship reflects hostile shots directly back at you—and against <strong>The Herald’s</strong> second phase, mistimed fire recharges its hull.
+              </p>
+            </div>
+
+            <div class="enemy-feature">
+              <span class="mono-label accent-violet">PLANNED BEYOND THE DEMO // HABIT MEMORY</span>
+              <h3>Enemies That Remember Your Habits</h3>
+              <p>
+                If you always dodge to the right, a squadron can hold its second volley for the spot where you usually land—until you spot the trap and draw that fire away with a short feint. Built atop our tactical telemetry simulation (<code>PRESS</code>, <code>FLANK</code>, <code>FEINT</code>, <code>COVER</code>, <code>REGROUP</code>), the goal is to reward players who evolve their tactics across runs.
+              </p>
+            </div>
+          </div>
+
+          <div class="enemies-media">
+            <figure class="enemy-plate">
+              <button type="button" class="shot__trigger" data-lightbox-src="assets/img/gameplay-encircle.webp" data-lightbox-caption="Fleet Commander AI — ENCIRCLE maneuver surrounding Kinetic across Threshold">
+                <img src="assets/img/gameplay-encircle.webp" alt="Real Unity 6 gameplay: Enemy fleet executing an Encircle maneuver" width="1280" height="720" loading="lazy">
+                <figcaption class="shot__cap">
+                  <span class="mono-label">COMMAND CALL // ENCIRCLE</span>
+                  <span class="shot__zoom">INSPECT</span>
+                </figcaption>
+              </button>
+            </figure>
+
+            <div class="enemy-plate-pair">
+              <figure class="enemy-plate">
+                <button type="button" class="shot__trigger" data-lightbox-src="assets/img/gameplay-lance.webp" data-lightbox-caption="Act 2 Periapsis — LANCE · BREAK AN EMITTER 3-point coordinated beam">
+                  <img src="assets/img/gameplay-lance.webp" alt="Real Unity 6 gameplay: 3-Emitter Lance coordinated attack in Periapsis" width="1280" height="720" loading="lazy">
+                  <figcaption class="shot__cap">
+                    <span class="mono-label">LANCE // BREAK AN EMITTER</span>
+                    <span class="shot__zoom">INSPECT</span>
+                  </figcaption>
+                </button>
+              </figure>
+
+              <figure class="enemy-plate">
+                <button type="button" class="shot__trigger" data-lightbox-src="assets/img/gameplay-prisms.webp" data-lightbox-caption="Prism-Refitted Squadron — Cyan and Violet reflective barriers">
+                  <img src="assets/img/gameplay-prisms.webp" alt="Real Unity 6 gameplay: Enemy squadron refitted with Cyan and Violet prisms" width="1280" height="720" loading="lazy">
+                  <figcaption class="shot__cap">
+                    <span class="mono-label">PRISM REFIT // CYAN &amp; VIOLET</span>
+                    <span class="shot__zoom">INSPECT</span>
+                  </figcaption>
+                </button>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         08. PROCEDURAL WORLDS & BOUNTY HUNTERS
+         ============================================================ -->
+    <section class="section section--worlds" id="worlds" aria-labelledby="worlds-heading">
+      <div class="worlds-backdrop" data-parallax="0.1" aria-hidden="true">
+        <img src="assets/img/gameplay-periapsis.webp" alt="" loading="lazy">
+      </div>
+      <div class="container">
+        <header class="section-head reveal">
+          <div class="section-head__meta">
+            <span class="section-index">07 // WORLDS &amp; PURSUERS</span>
+            <span class="status-pill status-pill--demo">Seeded Runs in Demo</span>
+            <span class="status-pill status-pill--planned">Multi-World &amp; Bounty Hunters Planned</span>
+          </div>
+          <h2 class="section-title" id="worlds-heading">Procedural Frontier. Relentless Hunters.</h2>
+          <p class="section-lead">
+            Every run writes a different orbital path out of Coalition space—and the further Vesper climbs, the more dangerous the pursuers dispatched to recover her core.
+          </p>
+        </header>
+
+        <div class="frontier-columns reveal">
+          <div class="frontier-col">
+            <div class="frontier-col__head">
+              <span class="mono-label accent-cyan">SECTOR GENERATION</span>
+              <h3>Procedural Worlds</h3>
+            </div>
+
+            <div class="scope-block">
+              <span class="scope-tag scope-tag--demo">AVAILABLE IN DEMO</span>
+              <p>
+                Every attempt rolls a fresh campaign seed varying arrival flanks, enemy wing compositions, prism distributions, maneuver cadence, and branching orbital Red/Blue route gates across <strong>Threshold</strong>, <strong>Periapsis</strong>, and <strong>The Herald</strong>.
+              </p>
+            </div>
+
+            <div class="scope-block">
+              <span class="scope-tag scope-tag--planned">PLANNED FOR FULL RELEASE</span>
+              <p>
+                Multiple procedural worlds spanning distinct planetary orbits, orbital shipyards, alien megastructures, and environmental hazards—expanding our isolated procedural arena prototypes into a full multi-world roguelite journey.
+              </p>
+            </div>
+          </div>
+
+          <div class="frontier-col">
+            <div class="frontier-col__head">
+              <span class="mono-label accent-amber">RIVAL INTERCEPTIONS</span>
+              <h3>Bounty Hunters</h3>
+            </div>
+
+            <div class="scope-block">
+              <span class="scope-tag scope-tag--planned">PLANNED FOR FULL RELEASE</span>
+              <p>
+                With a priority recovery warrant issued by the <strong>Iron Crown</strong>, independent and alien <strong>Bounty Hunters</strong> track Vesper across procedural sectors. A hunter sent after Vesper can even become an ally—and who you save and uncover about the coalitions shapes the ending.
+              </p>
+            </div>
+
+            <div class="scope-block">
+              <span class="scope-tag scope-tag--planned">HIGH-RISK SALVAGE</span>
+              <p>
+                Intercepting or surviving a Bounty Hunter ambush transforms mid-run pacing into tense ace duels—yielding rare hull upgrades, Spare Parts, and unique build catalysts for pilots bold enough to engage.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         09. ONLINE MULTIPLAYER — LAST SHIP STANDING & CAPTURE
+         ============================================================ -->
+    <section class="section section--online" id="online" aria-labelledby="online-heading">
+      <div class="container">
+        <header class="section-head reveal">
+          <div class="section-head__meta">
+            <span class="section-index">08 // ONLINE MULTIPLAYER</span>
+            <span class="status-pill status-pill--dev">In Development · Planned for Release</span>
+          </div>
+          <h2 class="section-title" id="online-heading">Last Ship Standing &amp; Capture.</h2>
+          <p class="section-lead">
+            Competitive orbital arenas built around pure situational awareness—where rivals never get free off-screen arrows and radar discipline decides who survives.
+          </p>
+        </header>
+
+        <div class="online-notice reveal">
+          <span class="mono-label accent-amber">TRANSPARENCY NOTE // NOT IN SINGLE-PLAYER DEMO</span>
+          <p>
+            Online multiplayer is planned beyond the current demo. An isolated 2-pilot host-authoritative UDP prototype already validates <strong>Last Ship Standing</strong> movement, aiming, radar visibility, elimination, and synchronized scoreboards internally. Online play is tested in a separate build during campaign production and will ship as a post-launch update if additional testing is needed.
+          </p>
+        </div>
+
+        <div class="online-layout reveal">
+          <div class="online-controls" role="tablist" aria-label="Online multiplayer modes">
+            <button type="button" class="online-mode is-active" role="tab" aria-selected="true" data-online-mode="lss">
+              <div class="online-mode__top">
+                <span class="mono-label accent-cyan">MODE 01 // FREE-FOR-ALL</span>
+                <span class="scope-tag scope-tag--dev">LAN PROTOTYPE · FULL ONLINE PLANNED</span>
+              </div>
+              <h3>Last Ship Standing</h3>
+              <p>
+                One shared orbital arena, zero respawns, individual pilot cameras. Rivals are visible only inside your viewport or on tactical radar—turning every ambush, dodge, and counter-volley into a pure duel of nerves.
+              </p>
+            </button>
+
+            <button type="button" class="online-mode" role="tab" aria-selected="false" data-online-mode="capture">
+              <div class="online-mode__top">
+                <span class="mono-label accent-amber">MODE 02 // TEAM OBJECTIVE</span>
+                <span class="scope-tag scope-tag--planned">CONCEPT · PLANNED FOR RELEASE</span>
+              </div>
+              <h3>Capture</h3>
+              <p>
+                Squad-based territory control across orbital beacons. Off-screen allies remain tracked by blue edge indicators for coordinated flanks while hostile pilots stay dark outside radar sweep.
+              </p>
+            </button>
+          </div>
+
+          <div class="online-stage">
+            <div class="online-stage__frame">
+              <img
+                id="online-stage-img"
+                src="assets/img/online-lss.webp"
+                alt="Online in development concept visual for Last Ship Standing free-for-all orbital combat"
+                width="1280"
+                height="720"
+                loading="lazy"
+              >
+              <span class="reticle reticle--tl" aria-hidden="true"></span>
+              <span class="reticle reticle--br" aria-hidden="true"></span>
+            </div>
+            <p class="mono-label online-stage__caption" id="online-stage-caption">
+              CONCEPT PLATE // ONLINE IN DEVELOPMENT — LAST SHIP STANDING
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         10. DEVELOPMENT ROADMAP (DEC 2026 — MAR / APR 2027)
+         ============================================================ -->
+    <section class="section section--roadmap" id="roadmap" aria-labelledby="roadmap-heading">
+      <div class="container">
+        <header class="section-head reveal">
+          <div class="section-head__meta">
+            <span class="section-index">09 // DEVELOPMENT ROADMAP</span>
+            <span class="mono-label">TARGET COMPLETION WINDOW · MARCH TO APRIL 2027</span>
+          </div>
+          <h2 class="section-title" id="roadmap-heading">From Demo to Release.</h2>
+          <p class="section-lead">
+            The Windows demo establishes the combat loop. The next four months focus on completing the campaign, integrating specialist art and audio work, and testing the release build.
+          </p>
+        </header>
+
+        <ol class="roadmap-track reveal">
+          <li class="milestone milestone--current">
+            <div class="milestone__node" aria-hidden="true"></div>
+            <div class="milestone__meta">
+              <span class="mono-label">DEC 2026</span>
+              <span class="scope-tag scope-tag--demo">BUILT · CURRENT</span>
+            </div>
+            <h3>Playable Build</h3>
+            <p>
+              Windows demo with tutorial, three acts (<em>Threshold</em>, <em>Periapsis</em>, <em>The Herald</em>), Kinetic &amp; Resonance hulls, live Fusion, 21 items, physical orbital gates, shop, dock, and five graphics settings.
+            </p>
+          </li>
+
+          <li class="milestone">
+            <div class="milestone__node" aria-hidden="true"></div>
+            <div class="milestone__meta">
+              <span class="mono-label">JAN 2027</span>
+              <span class="scope-tag scope-tag--planned">PLANNED</span>
+            </div>
+            <h3>Set the Release Scope</h3>
+            <p>
+              Hands-on validation of route choices, dock, and shop with keyboard and controller. Define full campaign length, commission initial art and audio samples, and measure frame times across low-end and dedicated GPUs.
+            </p>
+          </li>
+
+          <li class="milestone">
+            <div class="milestone__node" aria-hidden="true"></div>
+            <div class="milestone__meta">
+              <span class="mono-label">FEB 2027</span>
+              <span class="scope-tag scope-tag--planned">PLANNED</span>
+            </div>
+            <h3>Build &amp; Test the Campaign</h3>
+            <p>
+              Connect campaign missions, add encounter variations, and test enemy responses to repeated player tactics. Integrate initial contractor art and audio deliveries and test online play in a separate build.
+            </p>
+          </li>
+
+          <li class="milestone">
+            <div class="milestone__node" aria-hidden="true"></div>
+            <div class="milestone__meta">
+              <span class="mono-label">MAR 2027</span>
+              <span class="scope-tag scope-tag--planned">PLANNED</span>
+            </div>
+            <h3>Target a Complete Campaign</h3>
+            <p>
+              Play through the full campaign from start to finish. Lock content, balance upgrades and boss encounters, and review the final audio mix and visual clarity during dense Fusion firefights.
+            </p>
+          </li>
+
+          <li class="milestone milestone--target">
+            <div class="milestone__node" aria-hidden="true"></div>
+            <div class="milestone__meta">
+              <span class="mono-label">APR 2027</span>
+              <span class="scope-tag scope-tag--planned">RELEASE WINDOW</span>
+            </div>
+            <h3>Release Testing &amp; Launch</h3>
+            <p>
+              Resolve blocking bugs and verify performance across multiple PC configurations. Target launch completion—scheduling online multiplayer as a later update if it requires additional testing.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         10. CREDITS
+         ============================================================ -->
+    <section class="section section--credits" id="credits" aria-labelledby="credits-heading">
+      <div class="container">
+        <header class="section-head section-head--compact reveal">
+          <div class="section-head__meta">
+            <span class="section-index">10 // CREDITS</span>
+            <span class="mono-label">INDEPENDENT DEVELOPMENT · MEXICO</span>
+          </div>
+          <h2 class="section-title" id="credits-heading">Crafted Independently in Mexico.</h2>
+        </header>
+
+        <div class="credits-grid reveal">
+          <div class="credit-block">
+            <span class="mono-label accent-cyan">CREATOR &amp; DEVELOPER</span>
+            <p class="credit-name">Satoru Takeda</p>
+            <p class="credit-detail">Independent Developer — Mexico<br>Game Direction, Design, Engineering &amp; Visual Production</p>
+          </div>
+
+          <div class="credit-block">
+            <span class="mono-label accent-amber">PRODUCTION &amp; ENGINE</span>
+            <p class="credit-name">Unity 6 (URP Forward+)</p>
+            <p class="credit-detail">Created independently by Satoru Takeda with AI-assisted production workflows. Prepared for the Unity Fellowship application.</p>
+          </div>
+
+          <div class="credit-block">
+            <span class="mono-label accent-violet">AUDIO &amp; SOUND DESIGN</span>
+            <p class="credit-name">Contraluz Adaptive Audio</p>
+            <p class="credit-detail">Original adaptive music stems and layered combat synthesis crafted for orbital escalation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <svg class="brand__mark" viewBox="0 0 44 26" fill="none" aria-hidden="true">
+          <line x1="2" y1="15" x2="42" y2="15" stroke="#ffaa52" stroke-width="1.5"/>
+          <path d="M18 3L9 23M26 3L35 23" stroke="#4ef2ff" stroke-width="2.6" stroke-linecap="square"/>
+        </svg>
+        <span class="mono-label">© 2026 SATORU TAKEDA · ROGUE CORE</span>
+      </div>
+      <a href="#hero" class="footer-top mono-label">RETURN TO ORBIT ↑</a>
+    </div>
+  </footer>
+
+  <!-- Full-Resolution Cinema Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+    <div class="lightbox__backdrop" data-lightbox-close></div>
+    <div class="lightbox__shell">
+      <div class="lightbox__top">
+        <p class="mono-label lightbox__caption" id="lightbox-caption"></p>
+        <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Close image viewer">CLOSE [ESC]</button>
+      </div>
+      <div class="lightbox__media">
+        <button type="button" class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" aria-label="Previous image">‹</button>
+        <img id="lightbox-img" alt="">
+        <button type="button" class="lightbox__nav lightbox__nav--next" id="lightbox-next" aria-label="Next image">›</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/site-config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
